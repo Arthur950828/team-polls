@@ -30,7 +30,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 .note{font-size:12px;color:#667}
 </style></head><body>
 <header><div class="w"><h1 id="title">gonnaEAT <em id="toggle">點餐</em></h1>
-<div class="sub">遠洋一課・遠洋二課｜⏰ 截止：12/7(一) 17:00</div></div></header>
+<div class="sub">遠洋一二課｜⏰ 截止：12/7(一) 17:00</div></div></header>
 <main>
 <div class="card menu"><h2>📋 菜單（點圖放大）</h2><div id="menuImgs"></div>
 <div class="note">菜單來源：gonnaEAT 菜單 PDF。點沙拉、能量碗等主餐可加點飲品或例湯折抵 $30（以店家為準）。</div></div>
@@ -38,8 +38,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div class="card" id="details"><h2>🔒 點餐明細</h2><div id="detailBody">載入中…</div></div>
 
 <div class="card"><h2>1. 你是誰</h2>
-<label class="f">課別 *</label><select id="grp"><option value="">請選擇課別…</option></select>
-<label class="f">姓名 *</label><select id="person" disabled><option value="">請先選擇課別</option></select>
+<div id="grpWrap"><label class="f">課別 *</label><select id="grp"><option value="">請選擇課別…</option></select></div>
+<label class="f" id="grpFixed" style="display:none"></label><label class="f">姓名 *</label><select id="person" disabled><option value="">請先選擇課別</option></select>
 <div class="note">重複送出會以最後一次為準。</div></div>
 
 <div class="card"><h2>2. 點餐</h2><div id="items"></div>
@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px
 <div id="bar"><div class="s" id="sel">尚未選擇餐點</div><button id="submit">送出點餐</button></div>
 <div id="zoom"><img></div>
 <script>
-const CONFIG = {"URL": "https://script.google.com/macros/s/AKfycbyp41rIdpyZgDOvDYSjz2ZKjhrs4Q068M_clbEm-lA-3-xiLb-N55hft9uaBTNrNYEQ/exec", "POLL_ID": "gonna-1207", "DEADLINE_ISO": "2026-12-07T17:00:00+08:00", "MENU_IMGS": ["menu1.jpg", "menu2.jpg", "menu3.jpg"], "ROSTER": {"遠洋一課": ["Lois Chiu", "Will Chen", "Arthur Su", "Laura Huang"], "遠洋二課": ["Lois Chiu", "Frank Lee", "Aurea Lu", "Winnie Su", "Lucius Hsieh"]}, "MENU": [["沙拉 GREENS & GRAINS", [["蘋果酪梨雞肉羽衣甘藍沙拉", 420], ["超級食物羽衣甘藍沙拉（純素）", 385], ["哈魯米乳酪鷹嘴豆泥沙拉", 385], ["農園烤蔬沙拉", 310], ["瑪莎拉牛肉酪梨羽衣甘藍沙拉", 490], ["炙燒海蝦羽衣甘藍沙拉", 435], ["舊金山酪梨雞肉羽衣甘藍沙拉", 450], ["墨西哥風味酪梨雞肉沙拉", 450], ["Umami雞肉烤蔬菜羽衣甘藍沙拉", 395], ["希臘風Tahini雞肉羽衣甘藍沙拉", 395], ["亞洲風胡麻雞肉藜麥沙拉", 380], ["蔓越莓酒醋雞肉溫沙拉", 380]]], ["能量碗 GRAINBOWL", [["蛋白質多多穀物能量碗", 360], ["西班牙風味青醬牛肉穀物能量碗", 490], ["墨西哥風味海蝦酪梨穀物能量碗", 480], ["酪梨青醬烤鮭魚穀物能量碗", 470], ["腰果味噌雞胸穀物能量碗", 395]]], ["蛋白質主餐 GOOD PROTEIN", [["舒肥烤嫩肩牛＋薯條 170g", 560], ["舒肥烤嫩肩牛＋薯條 280g", 790], ["72小時孜香慢烤法蘭豬", 495], ["地中海風味爐煎海鱸", 520]]], ["義大利麵 PASTA", [["Vegan純素野菇日曬番茄寬麵", 310], ["地中海櫛瓜烤甜椒水管麵", 350], ["櫛瓜堅果青醬太陽蛋直麵", 350], ["野菇蒜油直麵", 310], ["太陽蛋酒醋野菇直麵", 310], ["LEO哥的松子芝麻奶油牛排寬麵", 490], ["煙燻海鮮番茄奶油大管麵", 480], ["海蝦櫛瓜羽衣甘藍直麵", 470], ["南義風味海蝦淡菜黑麵", 470], ["拿坡里辣味海蝦鮭魚番茄直麵", 435], ["老闆最愛的辣味碎香腸水管麵", 360], ["松露大蒜奶油雞肉寬麵", 435], ["香料法香豬煙燻奶油寬麵", 390], ["堅果青醬番茄雞肉寬麵", 375], ["蒜味日曬番茄雞肉水管麵", 375], ["雞肉花椰菜大通心麵", 365], ["辣味煙花女義大利麵", 310]]], ["漢堡・三明治", [["GONNA超級雙層乳酪牛肉堡", 450], ["Vicky最愛培根太陽蛋牛肉堡", 420], ["Jason最愛乳酪野菇牛肉堡", 400], ["夏威夷鳳梨乳酪漢堡", 390], ["街頭芥末烤牛肉三明治", 420], ["古巴烤法蘭豬帕里尼", 370], ["蔓越莓雞肉帕里尼", 370]]], ["點心 SNACKS", [["燕麥酥炸去骨雞腿", 220], ["蒜味美乃滋薯條", 140], ["地瓜薯條", 140], ["精選今日湯", 110], ["番茄麵包（兩小片）", 80], ["迷迭香大蒜麵包（兩小片）", 60]]], ["果汁・飲品", [["橘—胡蘿蔔蘋果汁", 180], ["黃—鳳梨萊姆汁", 180], ["紫—甜菜根蘋果汁", 180], ["綠—芭樂黃瓜汁", 180], ["台茶18號紅玉紅茶", 160], ["阿里山烏龍茶", 160], ["法式伯爵茶", 160], ["馬可波羅茶", 160], ["美式咖啡", 130], ["卡布奇諾", 160], ["熱可可", 155], ["蜂蜜熱歐蕾", 130], ["抹茶歐蕾", 130], ["黑糖歐蕾", 130], ["紅石榴葡萄柚康普茶", 200]]], ["甜點", [["海鹽焦糖巧克力蛋糕", 230], ["栗子蛋糕", 200], ["胡蘿蔔蛋糕", 200], ["提拉米蘇", 200], ["高蛋白黑芝麻豆乳蛋糕", 200]]]]};
+const CONFIG = {"URL": "https://script.google.com/macros/s/AKfycbyp41rIdpyZgDOvDYSjz2ZKjhrs4Q068M_clbEm-lA-3-xiLb-N55hft9uaBTNrNYEQ/exec", "POLL_ID": "gonna-1207", "DEADLINE_ISO": "2026-12-07T17:00:00+08:00", "MENU_IMGS": ["menu1.jpg", "menu2.jpg", "menu3.jpg"], "ROSTER": {"遠洋一二課": ["Lois 經理", "Will Chen", "Arthur Su", "Laura Huang", "Frank Lee", "Aurea Lu", "Winnie Su", "Lucius Hsieh"]}, "MENU": [["沙拉 GREENS & GRAINS", [["蘋果酪梨雞肉羽衣甘藍沙拉", 420], ["超級食物羽衣甘藍沙拉（純素）", 385], ["哈魯米乳酪鷹嘴豆泥沙拉", 385], ["農園烤蔬沙拉", 310], ["瑪莎拉牛肉酪梨羽衣甘藍沙拉", 490], ["炙燒海蝦羽衣甘藍沙拉", 435], ["舊金山酪梨雞肉羽衣甘藍沙拉", 450], ["墨西哥風味酪梨雞肉沙拉", 450], ["Umami雞肉烤蔬菜羽衣甘藍沙拉", 395], ["希臘風Tahini雞肉羽衣甘藍沙拉", 395], ["亞洲風胡麻雞肉藜麥沙拉", 380], ["蔓越莓酒醋雞肉溫沙拉", 380]]], ["能量碗 GRAINBOWL", [["蛋白質多多穀物能量碗", 360], ["西班牙風味青醬牛肉穀物能量碗", 490], ["墨西哥風味海蝦酪梨穀物能量碗", 480], ["酪梨青醬烤鮭魚穀物能量碗", 470], ["腰果味噌雞胸穀物能量碗", 395]]], ["蛋白質主餐 GOOD PROTEIN", [["舒肥烤嫩肩牛＋薯條 170g", 560], ["舒肥烤嫩肩牛＋薯條 280g", 790], ["72小時孜香慢烤法蘭豬", 495], ["地中海風味爐煎海鱸", 520]]], ["義大利麵 PASTA", [["Vegan純素野菇日曬番茄寬麵", 310], ["地中海櫛瓜烤甜椒水管麵", 350], ["櫛瓜堅果青醬太陽蛋直麵", 350], ["野菇蒜油直麵", 310], ["太陽蛋酒醋野菇直麵", 310], ["LEO哥的松子芝麻奶油牛排寬麵", 490], ["煙燻海鮮番茄奶油大管麵", 480], ["海蝦櫛瓜羽衣甘藍直麵", 470], ["南義風味海蝦淡菜黑麵", 470], ["拿坡里辣味海蝦鮭魚番茄直麵", 435], ["老闆最愛的辣味碎香腸水管麵", 360], ["松露大蒜奶油雞肉寬麵", 435], ["香料法香豬煙燻奶油寬麵", 390], ["堅果青醬番茄雞肉寬麵", 375], ["蒜味日曬番茄雞肉水管麵", 375], ["雞肉花椰菜大通心麵", 365], ["辣味煙花女義大利麵", 310]]], ["漢堡・三明治", [["GONNA超級雙層乳酪牛肉堡", 450], ["Vicky最愛培根太陽蛋牛肉堡", 420], ["Jason最愛乳酪野菇牛肉堡", 400], ["夏威夷鳳梨乳酪漢堡", 390], ["街頭芥末烤牛肉三明治", 420], ["古巴烤法蘭豬帕里尼", 370], ["蔓越莓雞肉帕里尼", 370]]], ["點心 SNACKS", [["燕麥酥炸去骨雞腿", 220], ["蒜味美乃滋薯條", 140], ["地瓜薯條", 140], ["精選今日湯", 110], ["番茄麵包（兩小片）", 80], ["迷迭香大蒜麵包（兩小片）", 60]]], ["果汁・飲品", [["橘—胡蘿蔔蘋果汁", 180], ["黃—鳳梨萊姆汁", 180], ["紫—甜菜根蘋果汁", 180], ["綠—芭樂黃瓜汁", 180], ["台茶18號紅玉紅茶", 160], ["阿里山烏龍茶", 160], ["法式伯爵茶", 160], ["馬可波羅茶", 160], ["美式咖啡", 130], ["卡布奇諾", 160], ["熱可可", 155], ["蜂蜜熱歐蕾", 130], ["抹茶歐蕾", 130], ["黑糖歐蕾", 130], ["紅石榴葡萄柚康普茶", 200]]], ["甜點", [["海鹽焦糖巧克力蛋糕", 230], ["栗子蛋糕", 200], ["胡蘿蔔蛋糕", 200], ["提拉米蘇", 200], ["高蛋白黑芝麻豆乳蛋糕", 200]]]]};
 const $=id=>document.getElementById(id);
 const isClosed=()=>Date.now()>new Date(CONFIG.DEADLINE_ISO).getTime();
 CONFIG.MENU_IMGS.forEach(u=>{const i=new Image();i.src=u;i.loading="lazy";i.onclick=()=>{$("zoom").firstChild.src=u;$("zoom").style.display="block"};$("menuImgs").appendChild(i)});
@@ -59,6 +59,7 @@ Object.keys(CONFIG.ROSTER).forEach(g=>$("grp").add(new Option(g,g)));
 $("grp").onchange=()=>{const p=$("person");p.innerHTML="";const l=CONFIG.ROSTER[$("grp").value];
  if(!l){p.add(new Option("請先選擇課別",""));p.disabled=true;return}
  p.add(new Option("請選擇姓名…",""));l.forEach(n=>p.add(new Option(n,n)));p.disabled=false};
+const GS=Object.keys(CONFIG.ROSTER);if(GS.length===1){$("grp").value=GS[0];$("grp").onchange();$("grpWrap").style.display="none";$("grpFixed").style.display="block";$("grpFixed").textContent="課別："+GS[0]}
 const qty={};const PRICE={};
 CONFIG.MENU.forEach(([cat,list])=>{const c=document.createElement("div");c.className="cat";c.textContent=cat;$("items").appendChild(c);
  list.forEach(([n,pr])=>{PRICE[n]=pr;qty[n]=0;const r=document.createElement("div");r.className="it";
